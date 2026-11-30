@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "NHOM-102",
+  "track": "A",
+  "status": "completed",
+  "protocol": {
+    "pool": "coco-val2017-small-person-pool-50",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "Lấy mẫu ngẫu nhiên (Random sampling)",
+      "seed": 16
+    },
+    "proposed": {
+      "name": "Tìm ảnh tương tự bằng ImageHash (pHash, dHash, colorhash) + LogisticRegression & Cosine Similarity (scikit-learn)",
+      "seed": 16
+    },
+    "split_rule": "Tách 10 ảnh tập dev (5 dương, 5 âm) từ COCO val2017 hoàn toàn độc lập, không trùng image_id với 50 ảnh kho ứng viên (pool).",
+    "verification_rule": "Mở nhãn gốc COCO instances_val2017.json sau khi đã khóa danh sách tại data/selected_locked.csv; kiểm tra từng ảnh theo tiêu chí target_failure.",
+    "k": 10,
+    "target_failure": "Ảnh có ít nhất một người cực nhỏ (chiều cao khung bao dưới 20 px và diện tích dưới 1024 px^2) — nhóm ca có nguy cơ cao bị detector bỏ sót."
+  }
+}

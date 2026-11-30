@@ -1,0 +1,11 @@
+image_id,file_name,dev_label,coco_url
+121242,000000121242.jpg,1,http://images.cocodataset.org/val2017/000000121242.jpg
+508917,000000508917.jpg,1,http://images.cocodataset.org/val2017/000000508917.jpg
+465718,000000465718.jpg,1,http://images.cocodataset.org/val2017/000000465718.jpg
+274272,000000274272.jpg,1,http://images.cocodataset.org/val2017/000000274272.jpg
+135890,000000135890.jpg,1,http://images.cocodataset.org/val2017/000000135890.jpg
+200421,000000200421.jpg,0,http://images.cocodataset.org/val2017/000000200421.jpg
+429690,000000429690.jpg,0,http://images.cocodataset.org/val2017/000000429690.jpg
+328337,000000328337.jpg,0,http://images.cocodataset.org/val2017/000000328337.jpg
+474854,000000474854.jpg,0,http://images.cocodataset.org/val2017/000000474854.jpg
+46048,000000046048.jpg,0,http://images.cocodataset.org/val2017/000000046048.jpg

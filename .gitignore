@@ -1,0 +1,12 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large raw archives (>100 MB) & OS/IDE files
+data/annotations_trainval2017.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
