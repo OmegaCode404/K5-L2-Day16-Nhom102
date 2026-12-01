@@ -1,0 +1,7 @@
+# Direct dependencies observed in the local Python 3.11 verification environment.
+# A clean installation on another machine has not been verified.
+torch==2.15.0
+ultralytics==8.4.215
+numpy==2.2.6
+Pillow==11.3.0
+matplotlib==3.10.5

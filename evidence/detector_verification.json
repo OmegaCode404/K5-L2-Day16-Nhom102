@@ -1,0 +1,525 @@
+{
+  "model": "yolov8n.pt",
+  "model_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "locked_sha256": "e54be18119c204e9b59a2026889b0dc4fc32aa96d4275865cb4f6bd5af4c3718",
+  "conf": 0.3,
+  "match_iou": 0.5,
+  "nms_iou": 0.7,
+  "imgsz": 640,
+  "device": "cpu",
+  "created_utc": "2026-12-01T02:36:15.764115+00:00",
+  "stats": {
+    "baseline": [
+      6,
+      10
+    ],
+    "proposed": [
+      5,
+      10
+    ]
+  },
+  "difference_pp": -10.0,
+  "images": {
+    "coco-338219": {
+      "verified": true,
+      "small_ids": [
+        1692497,
+        1696605,
+        1702863,
+        2020346
+      ],
+      "missed_ids": [
+        1692497,
+        1702863,
+        2020346
+      ],
+      "matched": {
+        "261595": {
+          "prediction_index": 0,
+          "iou": 0.8143600453987749
+        },
+        "1696605": {
+          "prediction_index": 1,
+          "iou": 0.7131455103676332
+        },
+        "202133": {
+          "prediction_index": 2,
+          "iou": 0.6761646030105409
+        }
+      }
+    },
+    "coco-363188": {
+      "verified": true,
+      "small_ids": [
+        1325179
+      ],
+      "missed_ids": [
+        1325179
+      ],
+      "matched": {
+        "1223775": {
+          "prediction_index": 0,
+          "iou": 0.9476705999790269
+        },
+        "1224834": {
+          "prediction_index": 1,
+          "iou": 0.9796022483600985
+        },
+        "1270177": {
+          "prediction_index": 2,
+          "iou": 0.9783378878998026
+        },
+        "1293702": {
+          "prediction_index": 3,
+          "iou": 0.9252858070714205
+        },
+        "1228344": {
+          "prediction_index": 4,
+          "iou": 0.8024834390934728
+        },
+        "1316886": {
+          "prediction_index": 5,
+          "iou": 0.8967931201674946
+        },
+        "1288122": {
+          "prediction_index": 6,
+          "iou": 0.7972299965875919
+        },
+        "1314680": {
+          "prediction_index": 8,
+          "iou": 0.599747320125284
+        },
+        "1294954": {
+          "prediction_index": 9,
+          "iou": 0.6625986339470881
+        }
+      }
+    },
+    "coco-84270": {
+      "verified": false,
+      "small_ids": [],
+      "missed_ids": [],
+      "matched": {
+        "1224550": {
+          "prediction_index": 0,
+          "iou": 0.9663888834694362
+        },
+        "1246860": {
+          "prediction_index": 1,
+          "iou": 0.8894991490905598
+        },
+        "1301929": {
+          "prediction_index": 2,
+          "iou": 0.8871520169018055
+        },
+        "1330440": {
+          "prediction_index": 4,
+          "iou": 0.9441827053077818
+        },
+        "1292984": {
+          "prediction_index": 5,
+          "iou": 0.5893031105222302
+        },
+        "1331278": {
+          "prediction_index": 6,
+          "iou": 0.8527189886866539
+        },
+        "1717664": {
+          "prediction_index": 7,
+          "iou": 0.5776961271878607
+        },
+        "2019571": {
+          "prediction_index": 9,
+          "iou": 0.7681877354375753
+        },
+        "1750775": {
+          "prediction_index": 10,
+          "iou": 0.8407142591359769
+        },
+        "1330513": {
+          "prediction_index": 11,
+          "iou": 0.6710681841751818
+        }
+      }
+    },
+    "coco-308587": {
+      "verified": true,
+      "small_ids": [
+        485094,
+        489328,
+        512615,
+        1698010,
+        1705956,
+        2001349,
+        2006049,
+        2008090,
+        2014829,
+        2019873,
+        2022187,
+        2030363,
+        2159430
+      ],
+      "missed_ids": [
+        489328,
+        512615,
+        1705956,
+        2001349,
+        2006049,
+        2008090,
+        2014829,
+        2019873,
+        2022187,
+        2030363,
+        2159430
+      ],
+      "matched": {
+        "485094": {
+          "prediction_index": 0,
+          "iou": 0.7016785301133257
+        },
+        "1698010": {
+          "prediction_index": 2,
+          "iou": 0.7772629233949947
+        }
+      }
+    },
+    "coco-357737": {
+      "verified": true,
+      "small_ids": [
+        1254873,
+        2004944
+      ],
+      "missed_ids": [
+        1254873,
+        2004944
+      ],
+      "matched": {
+        "191766": {
+          "prediction_index": 0,
+          "iou": 0.96151833941112
+        },
+        "1242675": {
+          "prediction_index": 1,
+          "iou": 0.8856563115115367
+        }
+      }
+    },
+    "coco-297698": {
+      "verified": true,
+      "small_ids": [
+        1253594
+      ],
+      "missed_ids": [
+        1253594
+      ],
+      "matched": {}
+    },
+    "coco-361586": {
+      "verified": true,
+      "small_ids": [
+        1720237,
+        1750141
+      ],
+      "missed_ids": [
+        1720237,
+        1750141
+      ],
+      "matched": {
+        "1245667": {
+          "prediction_index": 6,
+          "iou": 0.6995487151772476
+        }
+      }
+    },
+    "coco-110042": {
+      "verified": false,
+      "small_ids": [],
+      "missed_ids": [],
+      "matched": {
+        "494898": {
+          "prediction_index": 1,
+          "iou": 0.7448703693386548
+        },
+        "433131": {
+          "prediction_index": 2,
+          "iou": 0.8856380782099845
+        }
+      }
+    },
+    "coco-534827": {
+      "verified": false,
+      "small_ids": [],
+      "missed_ids": [],
+      "matched": {
+        "222088": {
+          "prediction_index": 0,
+          "iou": 0.8629055641487161
+        },
+        "230515": {
+          "prediction_index": 1,
+          "iou": 0.8509411615824668
+        }
+      }
+    },
+    "coco-303566": {
+      "verified": false,
+      "small_ids": [],
+      "missed_ids": [],
+      "matched": {
+        "1758149": {
+          "prediction_index": 0,
+          "iou": 0.9226431439783439
+        },
+        "1757685": {
+          "prediction_index": 1,
+          "iou": 0.827385916207784
+        },
+        "1750215": {
+          "prediction_index": 2,
+          "iou": 0.8826366198149154
+        },
+        "1703713": {
+          "prediction_index": 3,
+          "iou": 0.9344232009254412
+        },
+        "1217868": {
+          "prediction_index": 4,
+          "iou": 0.9066274233196643
+        },
+        "1729946": {
+          "prediction_index": 5,
+          "iou": 0.7273707795913484
+        },
+        "1676658": {
+          "prediction_index": 6,
+          "iou": 0.8538188398762222
+        },
+        "1680974": {
+          "prediction_index": 7,
+          "iou": 0.9040082007457484
+        },
+        "1202788": {
+          "prediction_index": 8,
+          "iou": 0.9161723852779883
+        },
+        "1756578": {
+          "prediction_index": 9,
+          "iou": 0.6914949689512526
+        },
+        "1736042": {
+          "prediction_index": 10,
+          "iou": 0.8837807961404388
+        },
+        "1763029": {
+          "prediction_index": 11,
+          "iou": 0.9011121159423187
+        }
+      }
+    },
+    "coco-111086": {
+      "verified": true,
+      "small_ids": [
+        1283262
+      ],
+      "missed_ids": [
+        1283262
+      ],
+      "matched": {}
+    },
+    "coco-520659": {
+      "verified": false,
+      "small_ids": [],
+      "missed_ids": [],
+      "matched": {
+        "1292405": {
+          "prediction_index": 0,
+          "iou": 0.7678913814446929
+        },
+        "1303960": {
+          "prediction_index": 1,
+          "iou": 0.8391678125225543
+        },
+        "1242513": {
+          "prediction_index": 4,
+          "iou": 0.7148684103777143
+        },
+        "1295793": {
+          "prediction_index": 5,
+          "iou": 0.7678459502729098
+        },
+        "1270943": {
+          "prediction_index": 7,
+          "iou": 0.7882496983628375
+        },
+        "1247474": {
+          "prediction_index": 8,
+          "iou": 0.58378509218283
+        },
+        "1270451": {
+          "prediction_index": 9,
+          "iou": 0.5997917652572996
+        }
+      }
+    },
+    "coco-425925": {
+      "verified": false,
+      "small_ids": [],
+      "missed_ids": [],
+      "matched": {}
+    },
+    "coco-133969": {
+      "verified": false,
+      "small_ids": [],
+      "missed_ids": [],
+      "matched": {
+        "1258948": {
+          "prediction_index": 0,
+          "iou": 0.9593033063921299
+        },
+        "1325706": {
+          "prediction_index": 1,
+          "iou": 0.9549923151927318
+        },
+        "1323997": {
+          "prediction_index": 2,
+          "iou": 0.8548098204939593
+        },
+        "1331203": {
+          "prediction_index": 3,
+          "iou": 0.9515794612720858
+        },
+        "1306124": {
+          "prediction_index": 4,
+          "iou": 0.9083174375872761
+        },
+        "1714942": {
+          "prediction_index": 5,
+          "iou": 0.9504429773235714
+        },
+        "1330312": {
+          "prediction_index": 6,
+          "iou": 0.91556799701295
+        },
+        "1323243": {
+          "prediction_index": 7,
+          "iou": 0.8316557179444551
+        },
+        "1301560": {
+          "prediction_index": 8,
+          "iou": 0.8388231443646121
+        },
+        "1286125": {
+          "prediction_index": 9,
+          "iou": 0.923374747975534
+        },
+        "1316567": {
+          "prediction_index": 10,
+          "iou": 0.8978507071316508
+        }
+      }
+    },
+    "coco-327701": {
+      "verified": true,
+      "small_ids": [
+        486587
+      ],
+      "missed_ids": [
+        486587
+      ],
+      "matched": {
+        "444736": {
+          "prediction_index": 0,
+          "iou": 0.9356742007948864
+        },
+        "446286": {
+          "prediction_index": 1,
+          "iou": 0.9399368251338961
+        },
+        "507977": {
+          "prediction_index": 2,
+          "iou": 0.7278153518709984
+        }
+      }
+    },
+    "coco-218997": {
+      "verified": true,
+      "small_ids": [
+        2022338,
+        2027013,
+        2029490
+      ],
+      "missed_ids": [
+        2022338,
+        2027013,
+        2029490
+      ],
+      "matched": {
+        "424448": {
+          "prediction_index": 0,
+          "iou": 0.9497971930449302
+        },
+        "426414": {
+          "prediction_index": 1,
+          "iou": 0.8575412435795084
+        },
+        "537629": {
+          "prediction_index": 2,
+          "iou": 0.9212305077330932
+        },
+        "535085": {
+          "prediction_index": 3,
+          "iou": 0.9345200242033027
+        },
+        "545858": {
+          "prediction_index": 4,
+          "iou": 0.7852868322307031
+        }
+      }
+    },
+    "coco-319607": {
+      "verified": true,
+      "small_ids": [
+        1264928
+      ],
+      "missed_ids": [
+        1264928
+      ],
+      "matched": {
+        "195569": {
+          "prediction_index": 0,
+          "iou": 0.8737434070660675
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "sample_id": "coco-338219",
+      "method": "proposed",
+      "rank": 1,
+      "license_id": 4,
+      "reference": "evidence/ev_01_proposed_true.png"
+    },
+    {
+      "sample_id": "coco-110042",
+      "method": "proposed",
+      "rank": 4,
+      "license_id": 2,
+      "reference": "evidence/ev_02_proposed_false.png"
+    },
+    {
+      "sample_id": "coco-308587",
+      "method": "baseline",
+      "rank": 4,
+      "license_id": 2,
+      "reference": "evidence/ev_03_baseline_true.png"
+    },
+    {
+      "sample_id": "coco-84270",
+      "method": "baseline",
+      "rank": 3,
+      "license_id": 1,
+      "reference": "evidence/ev_04_baseline_false.png"
+    }
+  ]
+}

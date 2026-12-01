@@ -10,3 +10,6 @@ data/annotations_trainval2017.zip
 Thumbs.db
 .vscode/
 .idea/
+
+# Detector weights are downloaded locally.
+models/*.pt

@@ -2,7 +2,7 @@
   "schema": "day16-codex-v1",
   "group_id": "NHOM-102",
   "track": "A",
-  "status": "completed",
+  "status": "partial",
   "protocol": {
     "pool": "coco-val2017-small-person-pool-50",
     "evaluation_unit": "image",
@@ -14,9 +14,9 @@
       "name": "Tìm ảnh tương tự bằng ImageHash (pHash, dHash, colorhash) + LogisticRegression & Cosine Similarity (scikit-learn)",
       "seed": 16
     },
-    "split_rule": "Tách 10 ảnh tập dev (5 dương, 5 âm) từ COCO val2017 hoàn toàn độc lập, không trùng image_id với 50 ảnh kho ứng viên (pool).",
-    "verification_rule": "Mở nhãn gốc COCO instances_val2017.json sau khi đã khóa danh sách tại data/selected_locked.csv; kiểm tra từng ảnh theo tiêu chí target_failure.",
+    "split_rule": "Dev 10 ảnh (5 dương, 5 âm theo kích thước) không trùng image_id với 50 ảnh pool; chưa xác minh độc lập theo cảnh/chuyến. Pool đã lọc bằng nhãn người nhỏ, hậu kiểm hồi cứu trên danh sách đã khóa.",
+    "verification_rule": "YOLOv8n pretrained COCO, class person=0, confidence>=0.30, imgsz=640, rect=False, FP32 CPU, NMS IoU=0.70. Ghép một-một dự đoán theo confidence giảm dần với GT person không crowd tại IoU>=0.50. Hậu kiểm hồi cứu trên danh sách đã khóa; xem detector_verification.json và detector_predictions.json.",
     "k": 10,
-    "target_failure": "Ảnh có ít nhất một người cực nhỏ (chiều cao khung bao dưới 20 px và diện tích dưới 1024 px^2) — nhóm ca có nguy cơ cao bị detector bỏ sót."
+    "target_failure": "Ảnh có ít nhất một GT person không crowd, 0 < bbox height < 20 px và 0 < COCO annotation area < 1024 px^2, không ghép được dự đoán person ở confidence>=0.30 và IoU>=0.50."
   }
 }

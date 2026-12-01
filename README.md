@@ -80,12 +80,12 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 
 ### Vấn đề và nghiên cứu
 
-- **Phạm vi & mục tiêu:** Tìm thêm các ảnh chứa **người cực nhỏ** (chiều cao khung bao $h < 20\text{ px}$ và diện tích $< 1024\text{ px}^2$) trong kho ảnh ứng viên `pool` gồm 50 ảnh trích từ COCO `val2017` — đây là nhóm ca đối tượng nhỏ có nguy cơ bị các mô hình phát hiện người (object detector) bỏ sót cao nhất.
+- **Phạm vi & mục tiêu:** Tìm ảnh có **người cực nhỏ thực sự bị YOLOv8n bỏ sót** trong kho ứng viên `pool` gồm 50 ảnh COCO `val2017`. Ca mục tiêu là GT `person` không phải crowd, có chiều cao bbox $0 < h < 20\text{ px}$ và COCO annotation area $0 < area < 1024\text{ px}^2$, không ghép được với dự đoán person tại confidence ≥ 0,30 và IoU ≥ 0,50. `area` lấy từ annotation COCO, không mặc định bằng diện tích hình chữ nhật bbox.
 - **Giả thuyết:** Các ảnh có cùng kiểu bối cảnh rộng, đông người hoặc mật độ chi tiết cao vùng nền (ví dụ: sự kiện ngoài trời, sân bãi, đám đông ở xa) có đặc trưng perceptual hash và phân bố mật độ cạnh/lưới không gian tương đồng nhau. Do đó, có thể dùng một mô hình học máy nhẹ (`ImageHash` + `scikit-learn`) huấn luyện trên tập mẫu nhỏ `dev` (10 ảnh) để xếp hạng và tìm ra các ảnh chứa người cực nhỏ tốt hơn chọn ngẫu nhiên, mà không cần đọc nhãn của `pool`.
 - **Tài liệu kỹ thuật tham khảo:**
   - Tsung-Yi Lin et al. (2014), *Microsoft COCO: Common Objects in Context* (ECCV 2014) — định nghĩa thang đo đối tượng nhỏ $AP_s$ với diện tích $\text{area} < 32^2 = 1024\text{ px}^2$.
   - Buchner, J. (2013–2023), *ImageHash: Perceptual Image Hashing in Python* (`pHash`, `dHash`, `colorhash`) kết hợp phân loại tuyến tính chuẩn hóa (`StandardScaler` + `LogisticRegression` trong `scikit-learn`).
-- **Lý do chọn phương pháp:** Phù hợp với điều kiện không sử dụng nhãn của kho `pool`, chạy nhanh hoàn toàn trên CPU với thư viện nhẹ (`ImageHash`, `scikit-learn`, `Pillow`, `NumPy`), dễ tái lập với seed cố định.
+- **Lý do chọn phương pháp:** Xếp hạng bằng đặc trưng ảnh và nhãn dev, chạy trên CPU; không dùng nhãn pool trong script xếp hạng. YOLOv8n chỉ được bổ sung ở bước hậu kiểm, không dùng để thay đổi lựa chọn đã khóa. Tham khảo [Ultralytics Predict](https://docs.ultralytics.com/modes/predict/) cho cấu hình inference.
 
 ### Dữ liệu và quyền sử dụng
 
@@ -94,32 +94,40 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 - **Cách chia tập & quy mô:**
   - Từ 5.000 ảnh của COCO `val2017`, lọc ra **994 ảnh** có ít nhất một người nhỏ ($\text{area} < 1024\text{ px}^2$, chiều cao $h \ge 10\text{ px}$).
   - **`pool` (50 ảnh):** Lấy mẫu ngẫu nhiên với `seed = 102` (file [data/pool_candidates.csv](data/pool_candidates.csv)), lưu tại `data/images/pool/` và kê khai đầy đủ 50 dòng với `role=pool` trong [data_manifest.csv](data_manifest.csv).
-  - **`dev` (10 ảnh):** Tách hoàn toàn độc lập từ các ảnh còn lại trong `val2017` (**không trùng `image_id` với `pool`**), gồm 5 ảnh dương tính (có người cực nhỏ $h < 20\text{ px}$) và 5 ảnh âm tính (chỉ có người $h \ge 25\text{ px}$), lưu tại [data/dev_split.csv](data/dev_split.csv) và `data/images/dev/`.
-- **Giới hạn dữ liệu:** Toàn bộ 50 ảnh trong `pool` đều đã có ít nhất 1 người nhỏ ($\text{area} < 1024\text{ px}^2$), trong đó 21/50 ảnh (42,0%) đạt tiêu chí người cực nhỏ ($h < 20\text{ px}$). Số lượng mẫu `dev` còn nhỏ (10 ảnh).
-- **Quyền sử dụng:** Ảnh gốc COCO có nguồn từ Flickr và nhãn từ COCO Consortium theo giấy phép **CC BY 4.0** (`rights_status=allowed`, `approved_use=lab`, `share_allowed=yes`), đã kiểm quyền ngày `2026-11-30` bởi `NHOM-102`.
+  - **`dev` (10 ảnh):** Tách từ các ảnh còn lại trong `val2017`, **không trùng `image_id` với `pool`**, gồm 5 ảnh dương tính theo tiêu chí kích thước (có người cực nhỏ $h < 20\text{ px}$) và 5 ảnh âm tính (chỉ có người $h \ge 25\text{ px}$), lưu tại [data/dev_split.csv](data/dev_split.csv) và `data/images/dev/`. Chưa kiểm tra độc lập theo cảnh/chuyến; nhãn dev chưa biểu diễn lỗi bỏ sót của detector.
+- **Giới hạn dữ liệu:** Pool đã được lọc bằng nhãn người nhỏ trước khi chọn 50 ảnh; đây là hậu kiểm hồi cứu trên pool đã biết nhãn, không phải thử nghiệm mù trên kho chưa gán nhãn. Số lượng dev nhỏ (10 ảnh). Việc inference trước khi đọc GT trong script hậu kiểm không xóa được giới hạn này.
+- **Quyền sử dụng:** Theo [điều khoản COCO](https://cocodataset.org/#termsofuse), nhãn thuộc CC BY 4.0; ảnh có nguồn Flickr và giấy phép riêng. Metadata của 4 ảnh minh chứng mới lần lượt là CC BY 2.0, CC BY-NC 2.0, CC BY-NC 2.0 và CC BY-NC-SA 2.0. Script không chọn ảnh NoDerivs để vẽ minh chứng mới. Nguồn và URL giấy phép được ghi dưới mỗi ảnh. Nhóm cần hoàn thiện ghi nhận tác giả và tuân thủ điều kiện phi thương mại/ShareAlike tương ứng trước khi chia sẻ.
+- **Phần dữ liệu còn cần hoàn thiện:** `data_manifest.csv` hiện vẫn là bản gốc 50 dòng pool, đang dùng mô tả giấy phép chung; cần đối chiếu giấy phép từng ảnh, bổ sung 10 dòng dev và sửa `group_id` theo cảnh hoặc dùng `unknown` khi chưa biết. Nội dung này thuộc phần dữ liệu/quyền sử dụng của Châu; chưa ghi nhận là đã hoàn thành.
 
 ### Cài đặt và chạy lại
 
 - **Môi trường & phiên bản thư viện:**
-  - Python `3.15.2`
-  - `ImageHash==4.3.2`, `scikit-learn==1.9.1`, `numpy==2.5.5`, `pandas==3.1.1`, `pillow==13.0.0`, `matplotlib==3.11.2`, `scipy==1.18.1`
-- **Thứ tự các script chạy lại toàn bộ quy trình:**
+  - Môi trường hậu kiểm đã chạy trên máy ngày **2026-12-01**: Python `3.11.9`, PyTorch `2.15.0+cpu`, Ultralytics `8.4.215`, NumPy `2.2.6`, Pillow `11.3.0`, Matplotlib `3.10.5`. Inference dùng CPU.
+  - Thư viện phương pháp hiện có trong môi trường: `ImageHash==4.3.2`, `scikit-learn==1.7.1`, `pandas==2.3.2`, `scipy==1.13.1`. Lần hậu kiểm này không chạy lại bước chọn ảnh.
+  - [requirements-verification.txt](requirements-verification.txt) ghi các dependency trực tiếp của bước hậu kiểm. Đã xác minh môi trường hiện tại; chưa kiểm tra cài sạch trên máy thứ hai.
+- **Thứ tự quy trình bài gốc:** các bước 01–05 thuộc phần dữ liệu và phương pháp của Châu, hiện vẫn có đường dẫn máy gốc; cần sửa nếu muốn tái dựng toàn bộ trên máy khác. Dữ liệu và danh sách khóa đã có sẵn, nên lần hậu kiểm này bắt đầu tại bước 06.
   1. `scripts/01_filter_small_persons.py` — lọc 994 ảnh có người nhỏ và chọn 50 ảnh `pool` (`seed=102`).
   2. `scripts/02_download_pool_images.py` — tải 50 ảnh `pool` về `data/images/pool/`.
   3. `scripts/03_fill_manifest.py` — điền 50 dòng vào `data_manifest.csv`.
   4. `scripts/04_prepare_dev_split.py` — tách và tải 10 ảnh `dev` độc lập (`seed=102`).
   5. `scripts/05_run_methods.py` — chạy `baseline` (`seed=16`) và `proposed` (`ImageHash` + `LogisticRegression(C=0.2, random_state=16)` + `cosine_similarity` theo tỷ trọng `0.7 * prob + 0.3 * sim_norm`), khóa top $K=10$ ảnh vào `data/selected_locked.csv` trước khi mở nhãn.
-  6. `scripts/06_verify_and_report.py` — mở `data/annotations/instances_val2017.json`, xác minh từng ảnh và xuất `evidence/selected.csv`, `submission.json` cùng 4 ảnh minh chứng.
-- **Lệnh demo chạy lại nhanh (từ bước chọn mẫu và xác minh):**
+  6. `scripts/06_verify_and_report.py` — chạy YOLOv8n trên 17 ảnh khác nhau trong danh sách 20 lượt chọn, lưu dự đoán, đối chiếu GT và xuất CSV, JSON, 4 ảnh minh chứng. Logic ghép nằm trong `scripts/detector_verification.py`.
+- **Lệnh chạy lại phần hậu kiểm của Dũng** (từ thư mục repo, giữ nguyên danh sách đã khóa):
   ```powershell
-  .\.venv\Scripts\python.exe scripts\05_run_methods.py
-  .\.venv\Scripts\python.exe scripts\06_verify_and_report.py
+  .\.venv\Scripts\python.exe -X utf8 scripts\06_verify_and_report.py
   ```
+- **Chạy thử vào thư mục riêng:**
+  ```powershell
+  .\.venv\Scripts\python.exe -X utf8 scripts\06_verify_and_report.py --output-dir .venv\verify-preview
+  ```
+  Chế độ thử ghi PNG/CSV/JSON trong thư mục output; các `reference` vẫn mô tả vị trí tương ứng trong gói nộp `evidence/`.
+- **Trọng số:** `models/yolov8n.pt` được tải tự động khi thiếu; file model được bỏ qua trong Git. SHA256 trọng số và danh sách khóa nằm trong [detector_verification.json](evidence/detector_verification.json).
 
 ### Đối chứng và kết quả
 
 - **Đơn vị đánh giá:** `image` ($K = 10$ ảnh mỗi phương pháp trên cùng kho ứng viên 50 ảnh `pool`).
-- **Điều kiện so sánh:** Cả `baseline` (chọn ngẫu nhiên với `seed=16`) và `proposed` đều không đọc nhãn `pool`; chỉ mở nhãn `instances_val2017.json` sau khi đã khóa danh sách tại [data/selected_locked.csv](data/selected_locked.csv).
+- **Điều kiện so sánh:** Giữ nguyên ID và thứ hạng trong [data/selected_locked.csv](data/selected_locked.csv). Bổ sung detector sau kết quả bài gốc; không chọn lại ảnh và không tinh chỉnh phương pháp dựa trên hậu kiểm. Hai cách dùng cùng pool, cùng K và cùng quy tắc xác minh.
+- **Quy tắc xác minh:** YOLOv8n pretrained COCO, lớp `person=0`, confidence ≥ 0,30, `imgsz=640`, `rect=False`, FP32 CPU, NMS IoU=0,70, `max_det=300`. Ghép dự đoán theo confidence giảm dần với toàn bộ GT person không crowd, mỗi dự đoán và GT chỉ được ghép một lần tại IoU ≥ 0,50. Ảnh có lỗi nếu còn ít nhất một GT người nhỏ chưa ghép. IoU ghép 0,50 khác với NMS IoU 0,70.
 - **Bảng kết quả xác minh** (chi tiết từng ảnh tại [evidence/selected.csv](evidence/selected.csv)):
 
 | Phương pháp | Cấu hình | Số ca đạt tiêu chí / Tổng ($K$) | Tỷ lệ |
@@ -128,18 +136,20 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 | `proposed` | `ImageHash` + `LogisticRegression` & `Cosine Similarity` | `5 / 10` | `50,0%` |
 | **Chênh lệch (`proposed - baseline`)** | — | **-1 ảnh** | **-10,0 điểm phần trăm** |
 
-- **Minh chứng hình ảnh trực quan** (khung đỏ: người cực nhỏ $h < 20\text{ px}$; khung xanh: người khác):
-  - [evidence/ev_01_proposed_true.png](evidence/ev_01_proposed_true.png) — `coco-338219` (`proposed`, `rank=1`, `verified=true`): có 4 người cực nhỏ $h < 20\text{ px}$ đứng ở hậu cảnh phía sau dàn xe máy.
-  - [evidence/ev_02_proposed_false.png](evidence/ev_02_proposed_false.png) — `coco-520659` (`proposed`, `rank=3`, `verified=false`): có 14 người nhưng đều $h \ge 20\text{ px}$ (0 người cực nhỏ).
-  - [evidence/ev_03_baseline_true.png](evidence/ev_03_baseline_true.png) — `coco-308587` (`baseline`, `rank=4`, `verified=true`): có 13 người cực nhỏ $h < 20\text{ px}$ đang lướt ván diều trên biển và đi bộ dọc bãi biển ở xa.
-  - [evidence/ev_04_baseline_false.png](evidence/ev_04_baseline_false.png) — `coco-84270` (`baseline`, `rank=3`, `verified=false`): cảnh sảnh sân bay có 14 người nhưng đều ở cự ly gần/trung bình ($h \ge 20\text{ px}$).
+- **Minh chứng hình ảnh trực quan:** đỏ = GT người nhỏ bị bỏ sót, xanh lá = GT người nhỏ đã ghép, xanh dương = dự đoán person. Ảnh có người nhỏ kèm tối đa 3 vùng phóng to.
+  - [evidence/ev_01_proposed_true.png](evidence/ev_01_proposed_true.png) — `coco-338219` (`proposed`, `rank=1`, `verified=true`): có **4** GT người nhỏ, **3** GT chưa ghép được dự đoán.
+  - [evidence/ev_02_proposed_false.png](evidence/ev_02_proposed_false.png) — `coco-110042` (`proposed`, `rank=4`, `verified=false`): có **0** GT người nhỏ đủ tiêu chí; ảnh được chọn nhưng không có lỗi mục tiêu. Thay ảnh minh chứng cũ `coco-520659` có điều khoản NoDerivs; danh sách đã chọn của hai phương pháp không đổi.
+  - [evidence/ev_03_baseline_true.png](evidence/ev_03_baseline_true.png) — `coco-308587` (`baseline`, `rank=4`, `verified=true`): có **13** GT người nhỏ, **11** GT chưa ghép được dự đoán.
+  - [evidence/ev_04_baseline_false.png](evidence/ev_04_baseline_false.png) — `coco-84270` (`baseline`, `rank=3`, `verified=false`): có **0** GT người nhỏ đủ tiêu chí. Không suy ra detector đúng với mọi người trong ảnh.
+- **Bằng chứng máy đọc được:** [detector_predictions.json](evidence/detector_predictions.json) lưu bbox/confidence; [detector_verification.json](evidence/detector_verification.json) lưu ID GT nhỏ, GT bỏ sót, cặp ghép và IoU, cấu hình, hash, số liệu và danh sách ảnh minh chứng.
 
 ### Phân tích lỗi và bước tiếp theo
 
-- **Phân tích ca sai (`coco-520659` — [evidence/ev_02_proposed_false.png](evidence/ev_02_proposed_false.png)):** Phương pháp `proposed` xếp `coco-520659` ở `rank=3` nhưng thực tế ảnh này không có người cực nhỏ ($0$ người có $h < 20\text{ px}$). Nguyên nhân là các đặc trưng `ImageHash` (`pHash`, `dHash`, `colorhash`) và mật độ cạnh trên lưới 4×4 nắm bắt **bố cục tổng thể** và **nhiễu nền tần số cao** (bạt lều bãi biển, chữ in lớn, ván lướt sóng xếp dày, tán cây) thay vì phân biệt được kích thước thực của từng cá thể người nhỏ. Bên cạnh đó, tập `dev` chỉ có 10 ảnh nên bộ phân loại tuyến tính dễ khớp theo màu sắc/kết cấu nền của 5 ảnh mẫu dương tính.
+- **Phân tích ca sai (`coco-110042` — [evidence/ev_02_proposed_false.png](evidence/ev_02_proposed_false.png)):** Proposed xếp ảnh ở `rank=4`, nhưng GT không có người nhỏ đủ tiêu chí. Ảnh có lều, bảng chữ và nhiều chi tiết nền; hash và mật độ cạnh có thể phản ánh bố cục/kết cấu hơn là lỗi detector. Đây là giả thuyết giải thích, chưa được kiểm chứng bằng ablation. Dev chỉ có 10 ảnh và nhãn dev mô tả kích thước, chưa mô tả lỗi detector thật.
+- **Diễn giải kết quả:** Proposed thấp hơn baseline 1 ảnh ở K=10 trong một lần lấy mẫu. Chưa đủ bằng chứng kết luận phương pháp luôn kém hơn ngẫu nhiên; không suy rộng tỷ lệ trên pool được lọc bằng nhãn sang kho ảnh chưa gán nhãn.
 - **Bước tiếp theo để cải thiện:**
   1. Mở rộng tập `dev` (từ 10 lên 50–100 ảnh) và trích xuất đặc trưng đa tỷ lệ (multi-scale patch/HOG hoặc embedding cục bộ) thay vì hash toàn ảnh.
-  2. Tích hợp trực tiếp mô hình detector (ví dụ YOLOv8/Faster R-CNN) để lấy các vùng đề xuất có điểm tin cậy thấp ($0{,}10 \le \text{conf} < 0{,}30$) làm tín hiệu tìm ca bỏ sót thật thay cho chỉ dựa vào đặc trưng ảnh thô.
+  2. Trong thử nghiệm mới, dùng nhãn lỗi detector trên dev hoặc tín hiệu confidence thấp làm đầu vào xếp hạng; khóa protocol rồi đánh giá trên pool mới với nhiều seed. YOLOv8n đã được tích hợp để hậu kiểm trong bài hiện tại.
 
 ### Demo và đóng góp
 
@@ -147,5 +157,8 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
   - `Vũ Minh Châu - 2A202603102`: Thu thập dữ liệu COCO `val2017`, lọc kho `pool` 50 ảnh, tách 10 ảnh `dev` độc lập và kiểm tra bản quyền trong `data_manifest.csv`.
   - `Vũ Minh Châu - 2A202603102`: Xây dựng pipeline trích xuất đặc trưng `ImageHash` + mô hình `scikit-learn` (`05_run_methods.py`) và khóa danh sách chọn mẫu.
   - `Nguyễn Mạnh Dũng - 2A202603197`: Viết script xác minh hậu kiểm (`06_verify_and_report.py`), vẽ 4 ảnh minh chứng trong `evidence/`, tổng hợp bảng đối chứng và hoàn thiện báo cáo.
-- **Bước đã demo và giải thích ca sai:** Đã chạy demo trực tiếp lệnh `05_run_methods.py` và `06_verify_and_report.py` trên 50 ảnh `pool` (cho kết quả `baseline 6/10`, `proposed 5/10`), đồng thời đối chiếu ảnh minh chứng [evidence/ev_02_proposed_false.png](evidence/ev_02_proposed_false.png) để giải thích hiện tượng phương pháp dựa trên `ImageHash` bị đánh lừa bởi nền có nhiều chi tiết cạnh cao (ván lướt sóng và tán cây) dù không có người cao dưới 20 px.
+- **Kiểm tra thực tế ngày 2026-12-01:** Codex đã chạy `06_verify_and_report.py` trên máy, inference 17 ảnh khác nhau thuộc 20 lượt chọn, xuất 4 ảnh minh chứng và mở kiểm tra ảnh. Đã kiểm tra 20 dòng CSV, ID/rank khớp danh sách khóa, mọi reference tồn tại, hash danh sách không đổi và số liệu khớp JSON. Sau đó, Nguyễn Mạnh Dũng đã tự chạy lại script, cung cấp output baseline 6/10, proposed 5/10, chênh −10 điểm phần trăm và xác nhận phần kiểm tra của mình đã xong. Chưa ghi nhận Châu đã chạy demo.
+- **Quan sát khi kiểm tra ảnh:** Dũng đã hỏi về hai bbox xanh dương chồng lên người đàn ông trong `coco-338219`. Hai dự đoán có IoU khoảng 0,661, dưới NMS IoU=0,70 nên cùng được giữ; đây là dự đoán trùng của detector. Quy tắc ghép một-một không cho một GT được tính khớp hai lần; kết quả 3 người nhỏ bị bỏ sót trong ảnh không đổi.
+- **Nội dung demo cần trình bày:** chạy lệnh hậu kiểm bên trên, giải thích màu khung và đối chiếu `coco-110042` để chỉ ra ca proposed chọn sai. Bảng đối chứng là baseline 6/10, proposed 5/10, chênh −10 điểm phần trăm.
+- **Trạng thái:** Phần hậu kiểm, 4 ảnh minh chứng, bảng đối chứng và báo cáo của Dũng đã hoàn thành và được kiểm tra với sự hỗ trợ của Codex. `submission.json` giữ `partial` vì phần manifest/quyền sử dụng của nhóm còn cần hoàn thiện. Kênh nộp, hạn nộp và ai gửi link theo thông báo Lab Coach.
 
