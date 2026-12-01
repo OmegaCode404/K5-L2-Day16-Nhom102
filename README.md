@@ -144,8 +144,8 @@ Kết quả ví dụ: đối chứng 0/2, cách của nhóm 1/2, chênh lệch *
 ### Demo và đóng góp
 
 - **Phân công đóng góp (Nhóm 102):**
-  - `Vũ Minh Châu`: Thu thập dữ liệu COCO `val2017`, lọc kho `pool` 50 ảnh, tách 10 ảnh `dev` độc lập và kiểm tra bản quyền trong `data_manifest.csv`.
-  - `Vũ Minh Châu`: Xây dựng pipeline trích xuất đặc trưng `ImageHash` + mô hình `scikit-learn` (`05_run_methods.py`) và khóa danh sách chọn mẫu.
-  - `Vũ Minh Châu`: Viết script xác minh hậu kiểm (`06_verify_and_report.py`), vẽ 4 ảnh minh chứng trong `evidence/`, tổng hợp bảng đối chứng và hoàn thiện báo cáo.
+  - `Vũ Minh Châu - 2A202603102`: Thu thập dữ liệu COCO `val2017`, lọc kho `pool` 50 ảnh, tách 10 ảnh `dev` độc lập và kiểm tra bản quyền trong `data_manifest.csv`.
+  - `Vũ Minh Châu - 2A202603102`: Xây dựng pipeline trích xuất đặc trưng `ImageHash` + mô hình `scikit-learn` (`05_run_methods.py`) và khóa danh sách chọn mẫu.
+  - `Nguyễn Mạnh Dũng - 2A202603197`: Viết script xác minh hậu kiểm (`06_verify_and_report.py`), vẽ 4 ảnh minh chứng trong `evidence/`, tổng hợp bảng đối chứng và hoàn thiện báo cáo.
 - **Bước đã demo và giải thích ca sai:** Đã chạy demo trực tiếp lệnh `05_run_methods.py` và `06_verify_and_report.py` trên 50 ảnh `pool` (cho kết quả `baseline 6/10`, `proposed 5/10`), đồng thời đối chiếu ảnh minh chứng [evidence/ev_02_proposed_false.png](evidence/ev_02_proposed_false.png) để giải thích hiện tượng phương pháp dựa trên `ImageHash` bị đánh lừa bởi nền có nhiều chi tiết cạnh cao (ván lướt sóng và tán cây) dù không có người cao dưới 20 px.
 
